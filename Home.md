@@ -66,3 +66,76 @@
 7. access modifiers
   - interface : public, abstract 만 가능
   - abstract class : 다양한 access modifier 사용 가능. private, protected 등등..!
+
+## 2024.05.20~22
+
+**Gson을 쓰지않는 이유**
+
+kotlin 언어에서 지원하는 기능들이 적용되지 않음.
+- notNull 변수에 null값이 들어갈 수 있음. 
+  - null check를 compile 진행 시 하지 않아 런타임에 오류 발생할 가능이 생김.
+  - kotlin의 null safety 장점을 이용할 수 없음.
+- 기본값이 적용되지 않음. ex) data class의 default value를 적용해도 convert 시 적용되지 않는 문제가 발생.
+- Gson에 비해 serialize 속도가 빠름
+결론 : 기본적으로 kotlin으로 작성되어 있는 라이브러리나, kotlin에서 기본적으로 제공해주는 class 및 function을 사용하는 것이 좋다.
+
+**Gradle**
+
+빌드 툴
+- setting.gradle.kts
+  - pluginManagement : 플러그인을 가지고 오는 곳 정의
+  - dependencyResolutionManagement : 디펜던시 가지고 오는 곳 정리
+  - rootProject.name : 해당 프로젝트의 이름
+  - include("프로젝트path") : 프로젝트의 모듈들 관리
+- project gradle
+  - project : 모듈들의 집합
+    - "apply false" : 모듈에서 쓰는데 프로젝트에서는 아직 쓰지 않으니 준비는 해놓되 당장 않는다.
+    - 모듈들에서 쓸 것들을 미리 플러그인으로 등록해놓음.
+  - 플러그인 : 이미 만들어져 있는 라이브러리를 가져다가 쓰기 쉽게 설정해놓은  것.
+- module gradle 
+  - app gradle이라고도 함
+  - 최상단에 플러그인 : 여기서 써줘야 app에서 library 적용가능.
+  - 최근 compile option의 자바 버전은 VERSION_17.
+
+**Ktlint**
+- 개발할 때 스타일을 맞춰주기 위함.
+- 설정 시 빌드하기전에 lint 체크 가능.
+
+**Jetpack compose**
+- 기존의 xml 코드 없이 kotlin 코드만 가지고 UI를 작성하게 해주는 것.
+- Surface : layout이 아님, Style. Material 테마 적용 하에 배치를 할 수 있게 해주는 것.
+  - 실제로 Surface 코드를 보면 Theme, elevation, Box가 있는 layout 코드가 있다. 결론은 이 또한 layout이다.
+- Modifier : 수정자.
+  1) 기존 XML이 가지고 있던 속성값을 가지고 있음(높이, 너비, 마진, 그래픽, 텍스트 등등..)
+  2) DecoratorView : 현재 화면에 보이는 뷰, 공간(화면 뷰 사이즈를 만들어주는것, 시스템에 있는 navigation bar같은것도 다 저 안에 들어있음.)
+  * compose 또한 기존 뷰를 그리는 방식과 유사하다.
+    * inflater : xml코드를 번역해서 UI를 작성하는데 그 과정에서 뷰를 그리는 시작지점이 Measure(측정)
+    * compose
+      - composition : 화면이 그려진 크기값을 정해주어야 함.
+      - recomposition : 화면을 재구성. 데이터 및 크기값이 바뀌는 경우에 발생.
+
+**View Lifecycle**
+* Lifecycle
+  - on Attached To Window
+  - Measure
+  - On Measure
+  - Layout
+  - On Layout
+  - Dispatch To Draw
+  - Draw
+  - OnDraw
+* 뷰가 잘못됐을 때 요청하는 두가지
+  * invalidate() : onDraw() to dispatchToDraw(), 데이터가 깨졌을 때 요청
+  * requestLayout() : onDraw() to measure(), 레이아웃 배치가 잘못 되었을 때 요청
+
+**매직 스트링/넘버**
+* 개발자 외에는 아무도 모르는 String, Number. 개발 시에 이렇게 코드를 구성하면 안됨. 의미없는 String, Number.
+* 무조건 변수로 선언해야 한다.
+
+**State**
+* State : 위젯을 포함한 모든 것
+* Statleless / Stateful로 나눌 수 있다.
+  * 기존 XML에서는 상태관리를 할 일이 거의 없었다.
+  * Compose에서는 기본적으로 Stateless.
+* Compose는 상태관리, 결합이 핵심.
+  * 결합을 위해서는 상태가 어디에 의존되면 안됨.
