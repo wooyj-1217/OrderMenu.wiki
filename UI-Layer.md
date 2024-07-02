@@ -2,8 +2,7 @@
 
 어떤 공부를 했는지 정리하고, 추가로 찾아볼 것이 있으면 추가하여 적을 예정.
 
-## 20240508
-
+## 1주차
 **DTO, VO의 차이**
 - DTO : 
   - Data Transfer Object, 데이터를 이동시키는데 쓰이는 객체
@@ -67,8 +66,7 @@
   - interface : public, abstract 만 가능
   - abstract class : 다양한 access modifier 사용 가능. private, protected 등등..!
 
-## 2024.05.20~22
-
+## 2주차
 **Gson을 쓰지않는 이유**
 
 kotlin 언어에서 지원하는 기능들이 적용되지 않음.
@@ -140,7 +138,8 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
 * Compose는 상태관리, 결합이 핵심.
   * 결합을 위해서는 상태가 어디에 의존되면 안됨.
 
-## 20240529
+
+## 3주차
 
 **Navigation 문법**
 * Route String, Class를 던지는 형식이 있는데, Route String 방식을 쓸 것.
@@ -182,5 +181,43 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
 * 문법이 변한 것.
 * 일반 object와는 다르다는걸 구분지어주기 위해 앞에 붙이는것.
 
+## 4주차
+**Jetpack Compose Navigation 데이터 전달방법**
+모든 데이터는 기본적으로 SavedStateHandler로, bundle로 전달함.
+1. Route(Args) : 기본 Type 외에는 Converter(Custom NavType) 필요
+   * 왜 필요한가? Safety Argument, 타입 안정성 때문. 
 
+     핸들러에서 아규먼트 가져올 때 타입을 안정적으로 넣고 뺄수 있게 하는게 기존 XML 방식에는 존재했는데, 컴포즈 방식에도 동일하게 넣고싶어서 만든 것.
 
+2. Deep Link : 주소를 숨겨서 전달하는 방법(POST 방식)
+3. Navigator extras
+4. Bundle : Back stack Entry에서 찾아야됨. 정보는 단방향이어야 하는데 반대방향에서 찾아야되니 잘못된 것. 사이즈도 작기때문에 용량 크면 앱이 죽는다.
+5. Shared ViewModel : 여러화면이 공유하는 공통의 viewModel 사용.
+
+**올바른 화면간 데이터 전달방식**
+* 데이터를 객체로 전달하는 것이 제일 좋지않은 방식. 
+* 모델을 구분할 수 있는 구분자(id)가 있었다면 해결됐을 일. 객체에서 항상 제일 필요한 것은 구분자다.
+* 객체 최상위 필드로 작성하자.
+
+**객체를 잘 만들어야 함**
+* DTO로 쓰일 객체와 해당 화면에서만 쓰이는 객체를 잘 분리해야됨
+  * DTO로 전달 시 메뉴 리스트에 대한 정보는 id값만 가지고 있으면 됨
+  * VO로 화면을 그릴 경우에도 UI용 model이 필요하다.
+    * UI를 그릴 때 쓰이는 정보와 쓰이지 않는 정보가 있기 때문.
+
+**이벤트 관리**
+* 복잡한 UI일 경우 event가 수십개가 될 수도 있음.
+* Event 관리용 Sealed Class를 만들어서 이벤트를 관리하기 용이하게 만들 수도 있음.
+
+**UDF(단방향 데이터 흐름/Unidirectional Data Flow)**
+![UDF의 이벤트 및 데이터 주기를 보여주는 다이어그램](https://developer.android.com/static/topic/libraries/architecture/images/mad-arch-ui-udf-in-action.png?hl=ko)
+* 단일방향으로만 이동함.
+
+**이벤트/이펙트**
+* 이벤트의 시작지점
+  
+  * UI : UI에서 시작된 이벤트
+  * ViewModel : 사용자가 가만히 있어도 이벤트가 발생하는 경우
+
+    * 버튼에 클릭 리스너를 붙이지 않아도 이벤트는 발생함.
+    * 이벤트가 발생했을 때 기대하는 효과 => Effect
