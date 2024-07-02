@@ -183,7 +183,7 @@
      핸들러에서 아규먼트 가져올 때 타입을 안정적으로 넣고 뺄수 있게 하는게 기존 XML 방식에는 존재했는데, 컴포즈 방식에도 동일하게 넣고싶어서 만든 것.
 
 2. Deep Link : 주소를 숨겨서 전달하는 방법(POST 방식)
-3. Navigator extras
+3. Navigator extras : 별로 좋은 방식이 아님. 목적지를 정해서 데이터를 저장하지 않고 우리가 쓰고있는 그래프 흐름에서 이동하기때문에.
 4. Bundle : Back stack Entry에서 찾아야됨. 정보는 단방향이어야 하는데 반대방향에서 찾아야되니 잘못된 것. 사이즈도 작기때문에 용량 크면 앱이 죽는다.
 5. Shared ViewModel : 여러화면이 공유하는 공통의 viewModel 사용.
 
@@ -233,3 +233,10 @@
 * https://developer.android.com/develop/ui/compose/side-effects?hl=ko
 * https://developer.android.com/reference/android/media/effect/Effect
 * Composable에는 Side-Effect가 없어야 함. 예측가능한 방식으로 실행되도록 해야한다.
+
+### Flow
+데이터 스트림
+* https://developer.android.com/kotlin/flow/stateflow-and-sharedflow?hl=ko
+* StateFlow : 하나의 값을 가지고 있음. 값 중복X
+  * UI의 State는 보통 가장 최신의 값 1개만을 가지고 있기 때문에 StateFlow를 많이 쓴다.
+* SharedFlow : 값의 덩어리를 들고있음. 여러개의 값이 들어갈 수도 있고 아닐수도 있음. 값 중복 가능.
