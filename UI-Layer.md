@@ -260,7 +260,7 @@
 * Code
 * Data
 * Heap : 사용자의 동적 할당 / 런 타임에 크기 결정
-* Stack : 지역변수, 매개변수 / 컴파일 타임에 크기 결정
+* Stack : 지역변수, 매개변수 저장 영역 / 컴파일 타임에 크기 결정
 
 ## CompositeLocalProvider
 * 기존의 Theme(Material)와 같은 역할.
