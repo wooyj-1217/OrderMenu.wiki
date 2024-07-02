@@ -1,7 +1,3 @@
-해당 Repository 및 Wiki는 스터디를 위함.
-
-어떤 공부를 했는지 정리하고, 추가로 찾아볼 것이 있으면 추가하여 적을 예정.
-
 ## 1주차
 **DTO, VO의 차이**
 - DTO : 
@@ -210,14 +206,17 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
 * Event 관리용 Sealed Class를 만들어서 이벤트를 관리하기 용이하게 만들 수도 있음.
 
 **UDF(단방향 데이터 흐름/Unidirectional Data Flow)**
-![UDF의 이벤트 및 데이터 주기를 보여주는 다이어그램](https://developer.android.com/static/topic/libraries/architecture/images/mad-arch-ui-udf-in-action.png?hl=ko)
+
+  <img width="60%" src="https://developer.android.com/static/topic/libraries/architecture/images/mad-arch-ui-udf-in-action.png?hl=ko"/>
+
 * 단일방향으로만 이동함.
 
-**이벤트/이펙트**
-* 이벤트의 시작지점
-  
+**이벤트의 시작지점**
+
+  <img src="https://private-user-images.githubusercontent.com/54796177/344840219-dccce765-9f0b-4411-9b8e-a981c52973b5.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTk4ODE2NDMsIm5iZiI6MTcxOTg4MTM0MywicGF0aCI6Ii81NDc5NjE3Ny8zNDQ4NDAyMTktZGNjY2U3NjUtOWYwYi00NDExLTliOGUtYTk4MWM1Mjk3M2I1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MDIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzAyVDAwNDkwM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNmYjFjY2NiMzc5NjI1ZWQ3ZTFjYjEwNTM4ODliZGJiMmFlNDBjMDFkOWUzNjY4MjY3MGZjMmJlNzliODdiNzMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.cDfEWH9uAJF0433GX4gF3NSIrjEbu21rN7xUFqBRl8g"/>
+
   * UI : UI에서 시작된 이벤트
   * ViewModel : 사용자가 가만히 있어도 이벤트가 발생하는 경우
-
-    * 버튼에 클릭 리스너를 붙이지 않아도 이벤트는 발생함.
-    * 이벤트가 발생했을 때 기대하는 효과 => Effect
+**Event/Effect**
+  * 버튼에 클릭 리스너를 붙이지 않아도 이벤트는 발생함.
+  * 이벤트가 발생했을 때 기대하는 효과 => Effect
