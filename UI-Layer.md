@@ -1,4 +1,4 @@
-## 1주차
+# 1주차
 **DTO, VO의 차이**
 - DTO : 
   - Data Transfer Object, 데이터를 이동시키는데 쓰이는 객체
@@ -62,7 +62,7 @@
   - interface : public, abstract 만 가능
   - abstract class : 다양한 access modifier 사용 가능. private, protected 등등..!
 
-## 2주차
+# 2주차
 **Gson을 쓰지않는 이유**
 
 kotlin 언어에서 지원하는 기능들이 적용되지 않음.
@@ -135,7 +135,7 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
   * 결합을 위해서는 상태가 어디에 의존되면 안됨.
 
 
-## 3주차
+# 3주차
 
 **Navigation 문법**
 * Route String, Class를 던지는 형식이 있는데, Route String 방식을 쓸 것.
@@ -177,7 +177,7 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
 * 문법이 변한 것.
 * 일반 object와는 다르다는걸 구분지어주기 위해 앞에 붙이는것.
 
-## 4주차
+# 4주차
 **Jetpack Compose Navigation 데이터 전달방법**
 모든 데이터는 기본적으로 SavedStateHandler로, bundle로 전달함.
 1. Route(Args) : 기본 Type 외에는 Converter(Custom NavType) 필요
@@ -217,6 +217,7 @@ kotlin 언어에서 지원하는 기능들이 적용되지 않음.
 
   * UI : UI에서 시작된 이벤트
   * ViewModel : 사용자가 가만히 있어도 이벤트가 발생하는 경우
+
 **Event/Effect**
   * 버튼에 클릭 리스너를 붙이지 않아도 이벤트는 발생함.
   * 이벤트가 발생했을 때 기대하는 효과 => Effect
