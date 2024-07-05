@@ -255,6 +255,7 @@
   * 메모리에 저장되는 정보이기 때문에 모름
 * 변수에 ""을 사용하여 무언가를 담는 순간 메모리영역이 2배에서 3배를 잡아먹는다.
   * ""이 있다는 것 자체가 메모리 구조를 생각하지 않고 짠 것이 됨.
+  * jvm 가상 머신상의 메모리가 돌아가는 방식 참고할 것.
 
 ### 메모리 영역 (low to high memory)
 * Code
@@ -262,6 +263,40 @@
 * Heap : 사용자의 동적 할당 / 런 타임에 크기 결정
 * Stack : 지역변수, 매개변수 저장 영역 / 컴파일 타임에 크기 결정
 
+## Compose Lifecycle
+<img width="40%" src ="https://github.com/wooyj-1217/OrderMenu/assets/54796177/aab41457-d598-4476-a0ee-4e43fbc80e0d"/>
+* https://developer.android.com/develop/ui/compose/lifecycle?hl=ko
+* Compose도 **트리 구조**로 되어있다.
+<img width="40%" src ="https://developer.android.com/static/develop/ui/compose/images/lifecycle-showerror.png?hl=ko"/>
+* ReComposition: Compose가 다시 UI를 그릴 때 
+  * 측정 -> 배치 -> 그림 (View Lifecycle과 동일)
+  * 기존 XML의 그리는 방식과 크게 다르지 않다.
+
+### Smart-Composination
+* 트리를 비교하는 역할을 하는 것이 있다.
+  * 트리 상위 데이터가 바뀌었는데, 트리 하위 데이터가 안바뀌었을 때 상위, 하위 다 그리느냐? 아니면 상위만 그리고 하위는 그리지 않느냐와 같은 판단을 함.
+  * Recompose의 범위를 정해주는 것.
+  * 위의 판단에 대한 결과값은 컴포즈 버전마다 다르다. Compose Compiler가 아직 정규화 덜됨.
+
+### Recomposition Count
+* Recomposition이 잘 발생하지 않게 하기위해 여러가지 기법을 쓰는 것.
+* 하지만 Compose Compiler가 좋아지면 알아서 되는 것으로, 개발자가 관여할 것이 아님.
+* 또한 Stateless Widget을 기본적으로 쓰면, 저 고민을 하지 않아도 된다.
+* 한국에서는 해당 상태관리를 중요하게 생각하지만, 해외에서는 고민하지도 않음.
+  * compose navigation with ktor, koin... (DroidCon)
+
+### Composition?
+* 결합해서 그려지는 단위
+
 ## CompositeLocalProvider
 * 기존의 Theme(Material)와 같은 역할.
 * xml을 더이상 쓰지않으려고 하는 것.
+* 로컬에서만 공급되는 provider..?
+* 내가 같이 그려지는 단위 내에서 전달되는 값
+* CompositeLocalProvider 값이 바뀔 경우 처음부터 몽땅 다시 그림
+  * 함부로 수정, 저장하지 말아야 한다.
+
+## Navigation Host in Host
+* 그래프 안에 그래프
+* host 안에 또 다른 host를 넣어야 될 수도 있다.
+* 하나의 NavHost로 관리하는 것이 편하다.
