@@ -102,7 +102,8 @@ https://developer.android.com/training/dependency-injection?hl=ko&_gl=1*tqyi1*_u
 
 ## annotation에 들어가는 값은 string.xml 같은 파일에서 에서 가져올 수 없다.
 
-## Build Config를 왜 막아 놓았을까? 해킹이슈 (BuildConfig 파일의 debug 값을 true로 바꾸면 바로 해킹가능, 숨겨야함)
+## Build Config를 왜 막아 놓았을까? 
+* 해킹이슈 (BuildConfig 파일의 debug 값을 true로 바꾸면 바로 해킹가능, 숨겨야함)
 * xml로 된 주소관리는? => 해킹 잘 안됨. 매번 올라갈 때마다 메모리에서 새롭게 읽는다.
 * 주소는 한번 공급되면 바뀌면 안되니까. SingletonComponent가 맞다!
 
@@ -135,7 +136,6 @@ https://developer.android.com/training/dependency-injection?hl=ko&_gl=1*tqyi1*_u
 * **응답값, 요청값 모두를 가져올 수 있다.**
 * Authenticator 대신 Interceptor로 token을 갱신할 수 있다.
 
-
 ## Thread Safety
 * 상호 배제 원리. 누구 한명이 독점하고 있으면, 그 한명이 끝나고 나서 다른 사람이 와서 써야 함.
 * Syncronized, Mutex => 동시접근을 막음.
@@ -147,9 +147,13 @@ https://developer.android.com/training/dependency-injection?hl=ko&_gl=1*tqyi1*_u
 * OkHttp 객체 1개당 64개의 연결을 할 수 있음.
 * 64개가 적당량인데, 이를 여러개를 만들면 64 * n개가 되어 커넥션 관리가 되지않아서 터짐
 * 버전 증가 되면서 오케스트라 내부에서 에러를 잡긴 했겠지만 좋지않다.
+* https://square.github.io/okhttp/5.x/okhttp/okhttp3/-ok-http-client/index.html
+
+`OkHttp performs best when you create a single OkHttpClient instance and reuse it for all of your HTTP calls. This is because each client holds its own connection pool and thread pools. Reusing connections and threads reduces latency and saves memory. Conversely, creating a client for each request wastes resources on idle pools.`
 
 ## Authenticator vs Interceptor?
 * Authenticator => HttpLoggingInterceptor와 동일하게... Auth만 담당하는 Interceptor
+* 모두 Interceptor에서 파생된 것.
 
 ## OkHttp, Retrofit
 * Okhttp : 네트워크 통신. String 기반.
@@ -157,5 +161,66 @@ https://developer.android.com/training/dependency-injection?hl=ko&_gl=1*tqyi1*_u
   * Converter : json, xml로 해석하는 것. 요즘은 xml은 거의 없음. kotlin serializer를 보통 많이 쓴다고 함. (코틀린 관련 라이브러리를 쓰는게 편하니까!)
   * Call Adapter : Suspend function을 만들어줌. response도 필요없이 데이터가 바로 날아옴.
     * 기존에는 코루틴 지원하지 않았지만, 지금은 Default Call Adapter가 지원해준다.
+    * Response<*> : suspend function을 지원하지 않을때나 쓰던 것, 사실 Retrofit2 쓸 때 저렇게 잘 안씀.
+
+### OkHttp의 Call
+* 통신을 할 수 있는 것. request를 받아서 그것의 response를 생성.
+* https://square.github.io/okhttp/features/calls/
+* https://square.github.io/okhttp/recipes/
+* 옛날 OkHttp3은 이런식으로 썼다 : https://digitalbourgeois.tistory.com/59
+  * enqueue 하면 성공, 실패가 날아옴.
+* 이 call 방식을 조금 더 좋게 짜놓은 것이 Retrofit2
+
+### Call Adapter
+* call만으로는 내가 원하는 리턴값이 안나온다. call을 내가 원하는 리턴값으로 바꿔주는 것을 Call Adapte라고 한다.
+* 예전에는 RxJava로 call을 바꿔주곤 했다. 지금은 Coroutine.
+* Retrofit이 기본적으로 가지고 있는 Call Adapter가 Kotlin을 지원하며, Coroutine으로 자동으로 변환해줌.
+* Retrofit의 가장 큰 목적은 Type Safety. Response<*> 할꺼면... Retrofit을 왜 쓰는가..?
+  * `A type-safe HTTP client for Android and Java`
+  * https://square.github.io/retrofit/
+* 예시 : https://github.com/skydoves/retrofit-adapters
+* 핵심은 Call을 내가 원하는 대로 바꿀 수 있다.
+
+## Retrofit의 단점
+* 내가 요청했을 때 응답값이 없을 수 있는데 Retrofit이 지원하지 않음.
+  * HTTP 204 No Content
+* 이를 처리하는 방법은 데이터 클래스를 Void 또는 ResponseBody로 정의하거나, 커스텀 콜백을 이용하여 처리하는 것.
+  * Custom CallBack 정의 => Call Adapter
+
+## Call<Result<T>>
+* clone : Call을 복사
+* execute : 동기적 요청 처리, 주로 background thread, blocking I/O
+* enqueue : 비동기적 요청 처리, 주로 main thread, non blocking I/O
+
+## CallAdapter<Type, Call<Result<Type>>>
+* responseType
+* adapt
+* CallAdapter.Factory() 상속받은 inner class
+  * get
+    * Reflection : 클래스, 파라미터, 메서드 이름을 가지고 코드를 짜는 것.
+    * ParameterUpperBound : 안쪽 Type
+      * Call<Result<Type>> => Call 다음에 Result, 마지막으로 Type 체크를 한다.
+
+## CallAdapter로 ResultCall 변환 시 장점
+* 체이닝이 가능하다
+service
+
+.getBreedList()
+
+.onFailure {
+
+  Timber.d("Failed to get dog list")
+
+}.fold(
+
+  onSuccess = { it },
+
+  onFailure = { emptyList() },
+
+)
+
+## Data Layer
+* Local, Remote => Data Source 영역
+* 
 
 
